@@ -12,7 +12,7 @@ class BookingController extends Controller
     private const BASE_PRICES = [
         'standar' => 500000,
         'deluxe' => 1000000,
-        'family' => 1500000,
+        'family' => 2000000,
     ];
 
     public const BREAKFAST_FEE = 80000;
@@ -101,7 +101,7 @@ class BookingController extends Controller
                 'termasuk_breakfast' => ['nullable'],
             ],
             [
-                'nomor_identitas.digits' => 'isian salah.. data harus 16 digit',
+                'nomor_identitas.digits' => 'data harus 16 digit',
                 'durasi_menginap.numeric' => 'Durasi menginap harus berupa angka',
             ]
         );
@@ -147,7 +147,7 @@ class BookingController extends Controller
                 'description' => 'Kamar nyaman dengan desain minimalis, cocok untuk perjalanan singkat.',
                 'price' => self::BASE_PRICES['standar'],
                 'image' => '/images/rooms/standard.jpg',
-                'perks' => ['Kasur queen', 'Wi-Fi 30mbps', 'Air panas', 'Free Parking'],
+                'perks' => ['Kasur queen', 'WiFi 30mbps', 'Air panas', 'Free Parking'],
             ],
             'deluxe' => [
                 'key' => 'deluxe',
@@ -163,7 +163,7 @@ class BookingController extends Controller
                 'description' => 'Pilihan untuk keluarga, ruang lega plus area duduk dan balkon.',
                 'price' => self::BASE_PRICES['family'],
                 'image' => '/images/rooms/family.jpg',
-                'perks' => ['2 Kasur queen', 'Balkon luas', 'Sarapan 2 pax', 'Kolam Berenang'],
+                'perks' => ['2 Kasur queen', 'Balkon luas', 'Extra Bed', 'Kolam Berenang'],
             ],
         ];
     }

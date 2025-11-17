@@ -56,7 +56,7 @@ class BookingSeeder extends Seeder
                 $total = (int) round($total * 0.9);
             }
             if ($sample['termasuk_breakfast']) {
-                $total += 80000;
+                $total += 80000 * $sample['durasi_menginap'];
             }
 
             Booking::create([

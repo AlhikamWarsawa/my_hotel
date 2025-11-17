@@ -25,6 +25,7 @@
                 $selectedType = old('tipe_kamar', $booking->tipe_kamar ?? 'standar');
                 $filledHarga = old('harga', $roomPrices[$selectedType] ?? '');
                 $filledTanggal = old('tanggal_pesan', isset($booking) ? optional($booking->tanggal_pesan)->format('d/m/Y') : '');
+                $datePickerValue = $filledTanggal ? \Carbon\Carbon::createFromFormat('d/m/Y', $filledTanggal)->format('Y-m-d') : '';
                 $hasBreakfast = old('termasuk_breakfast', $booking->termasuk_breakfast ?? false);
             @endphp
 
@@ -106,10 +107,20 @@
 
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Tanggal Pesan</label>
-                        <input type="text" name="tanggal_pesan" value="{{ $filledTanggal }}"
-                               placeholder="dd/mm/yyyy"
-                               class="w-full rounded-md border border-gray-300 px-3 py-2 focus:ring-blue-500 focus:border-blue-500"
-                               required>
+
+                        <div class="relative max-w-sm">
+                            <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                                <svg class="w-4 h-4 text-body" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 10h16m-8-3V4M7 7V4m10 3V4M5 20h14a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Zm3-7h.01v.01H8V13Zm4 0h.01v.01H12V13Zm4 0h.01v.01H16V13Zm-8 4h.01v.01H8V17Zm4 0h.01v.01H12V17Zm4 0h.01v.01H16V17Z"/></svg>
+                            </div>
+                            <input
+                                type="date"
+                                id="tanggal_picker"
+                                value="{{ $datePickerValue }}"
+                                class="block w-full ps-9 pe-3 py-2.5 border border-gray-300 text-gray-700 text-sm rounded-md focus:ring-blue-500 focus:border-blue-500 shadow-xs pad"
+                                placeholder="Pilih tanggal">
+                            <input type="hidden" name="tanggal_pesan" id="tanggal_pesan_hidden" value="{{ $filledTanggal }}">
+                        </div>
+
                         @error('tanggal_pesan')
                         <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
                         @enderror
@@ -175,12 +186,27 @@
         const hargaInput = document.getElementById('harga');
         const durasiInput = document.getElementById('durasi_menginap');
         const breakfastInput = document.getElementById('termasuk_breakfast');
+        const tanggalPicker = document.getElementById('tanggal_picker');
+        const tanggalHidden = document.getElementById('tanggal_pesan_hidden');
+        const formEl = document.querySelector('form');
         const totalDisplay = document.getElementById('total_bayar_display');
         const btnHitung = document.getElementById('btnHitung');
 
         function setHarga() {
             const tipe = tipeSelect.value;
             hargaInput.value = formatter.format(roomPrices[tipe] || 0);
+        }
+
+        function syncTanggal() {
+            if (!tanggalPicker || !tanggalHidden) return;
+
+            if (!tanggalPicker.value) {
+                tanggalHidden.value = '';
+                return;
+            }
+
+            const [year, month, day] = tanggalPicker.value.split('-');
+            tanggalHidden.value = `${day}/${month}/${year}`;
         }
 
         function hitungTotal() {
@@ -205,8 +231,15 @@
             totalDisplay.value = '';
         });
 
+        tanggalPicker?.addEventListener('change', syncTanggal);
+
+        formEl?.addEventListener('submit', syncTanggal);
+
         btnHitung?.addEventListener('click', hitungTotal);
 
-        document.addEventListener('DOMContentLoaded', setHarga);
+        document.addEventListener('DOMContentLoaded', () => {
+            setHarga();
+            syncTanggal();
+        });
     </script>
 @endpush

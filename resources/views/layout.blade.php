@@ -19,11 +19,11 @@
     </script>
 </head>
 
-<body class="bg-gray-100 text-gray-800 font-sans">
+<body class="bg-white text-gray-800 font-sans">
 <div class="min-h-screen flex flex-col">
 
     {{-- NAV --}}
-    <nav class="bg-white border-b border-gray-200 sticky top-0 z-20">
+    <nav class="bg-[#f7f1e8] border-b border-gray-200 sticky top-0 z-20">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
 

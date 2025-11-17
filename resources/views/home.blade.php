@@ -3,7 +3,7 @@
 @section('title', 'Beranda')
 
 @section('content')
-    <div class="bg-gray-50 pb-16">
+    <div class="bg-[#white] pb-16">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
 
             {{-- Hero --}}
@@ -42,14 +42,14 @@
                 <div>
                     <div class="bg-white rounded-xl shadow overflow-hidden">
                         <iframe width="560" height="315"
-                                src="https://www.youtube.com/embed/iogcY_4xGjo?si=4wSRp8no2ecGYdMa"
+                                src="https://www.youtube.com/embed/4WKRxEwQRVs?si=XzPAf_c9KwfJ55a4"
                                 title="YouTube video player" frameborder="0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
                         </iframe>
                         <div class="p-4">
-                            <p class="text-xs text-gray-500">Our Brand Ambassador</p>
-                            <p class="text-lg font-semibold text-gray-800">@MrBeast</p>
+                            <p class="text-xs text-gray-500">Hotel Tour Video</p>
+                            <p class="text-lg font-semibold text-gray-800">The Hotel Showcase</p>
                         </div>
                     </div>
 
@@ -99,53 +99,53 @@
             </div>
 
             {{-- Recent Bookings --}}
-            <div class="mt-16">
-                <div class="flex items-center justify-between mb-4">
-                    <div>
-                        <p class="text-sm text-gray-500 uppercase tracking-wide">Data terbaru</p>
-                        <h2 class="text-xl font-semibold text-gray-900">Booking terakhir</h2>
-                    </div>
+            {{--            <div class="mt-16">--}}
+            {{--                <div class="flex items-center justify-between mb-4">--}}
+            {{--                    <div>--}}
+            {{--                        <p class="text-sm text-gray-500 uppercase tracking-wide">Data terbaru</p>--}}
+            {{--                        <h2 class="text-xl font-semibold text-gray-900">Booking terakhir</h2>--}}
+            {{--                    </div>--}}
 
-                    <a href="{{ route('hasil') }}" class="text-blue-600 hover:underline text-sm font-medium">
-                        Lihat tabel
-                    </a>
-                </div>
+            {{--                    <a href="{{ route('hasil') }}" class="text-blue-600 hover:underline text-sm font-medium">--}}
+            {{--                        Lihat tabel--}}
+            {{--                    </a>--}}
+            {{--                </div>--}}
 
-                <div class="bg-white border border-gray-200 rounded-xl p-4">
-                    @if($recentBookings->isEmpty())
-                        <p class="text-sm text-gray-600">
-                            Belum ada data booking. Silakan melakukan pemesanan terlebih dahulu.
-                        </p>
-                    @else
-                        <div class="overflow-x-auto">
-                            <table class="min-w-full text-sm">
-                                <thead>
-                                <tr class="text-left text-gray-500 border-b">
-                                    <th class="py-3 pr-4">Nama</th>
-                                    <th class="py-3 pr-4">Kamar</th>
-                                    <th class="py-3 pr-4">Durasi</th>
-                                    <th class="py-3 pr-4">Total</th>
-                                </tr>
-                                </thead>
+            {{--                <div class="bg-white border border-gray-200 rounded-xl p-4">--}}
+            {{--                    @if($recentBookings->isEmpty())--}}
+            {{--                        <p class="text-sm text-gray-600">--}}
+            {{--                            Belum ada data booking. Silakan melakukan pemesanan terlebih dahulu.--}}
+            {{--                        </p>--}}
+            {{--                    @else--}}
+            {{--                        <div class="overflow-x-auto">--}}
+            {{--                            <table class="min-w-full text-sm">--}}
+            {{--                                <thead>--}}
+            {{--                                <tr class="text-left text-gray-500 border-b">--}}
+            {{--                                    <th class="py-3 pr-4">Nama</th>--}}
+            {{--                                    <th class="py-3 pr-4">Kamar</th>--}}
+            {{--                                    <th class="py-3 pr-4">Durasi</th>--}}
+            {{--                                    <th class="py-3 pr-4">Total</th>--}}
+            {{--                                </tr>--}}
+            {{--                                </thead>--}}
 
-                                <tbody class="divide-y">
-                                @foreach ($recentBookings as $booking)
-                                    <tr class="hover:bg-gray-50">
-                                        <td class="py-3 pr-4 font-medium text-gray-800">{{ $booking->nama_pemesan }}</td>
-                                        <td class="py-3 pr-4 capitalize text-gray-700">{{ $booking->tipe_kamar }}</td>
-                                        <td class="py-3 pr-4 text-gray-700">{{ $booking->durasi_menginap }} malam</td>
-                                        <td class="py-3 pr-4 font-semibold text-gray-800">
-                                            Rp {{ number_format($booking->total_bayar, 0, ',', '.') }}
-                                        </td>
-                                    </tr>
-                                @endforeach
-                                </tbody>
+            {{--                                <tbody class="divide-y">--}}
+            {{--                                @foreach ($recentBookings as $booking)--}}
+            {{--                                    <tr class="hover:bg-gray-50">--}}
+            {{--                                        <td class="py-3 pr-4 font-medium text-gray-800">{{ $booking->nama_pemesan }}</td>--}}
+            {{--                                        <td class="py-3 pr-4 capitalize text-gray-700">{{ $booking->tipe_kamar }}</td>--}}
+            {{--                                        <td class="py-3 pr-4 text-gray-700">{{ $booking->durasi_menginap }} malam</td>--}}
+            {{--                                        <td class="py-3 pr-4 font-semibold text-gray-800">--}}
+            {{--                                            Rp {{ number_format($booking->total_bayar, 0, ',', '.') }}--}}
+            {{--                                        </td>--}}
+            {{--                                    </tr>--}}
+            {{--                                @endforeach--}}
+            {{--                                </tbody>--}}
 
-                            </table>
-                        </div>
-                    @endif
-                </div>
-            </div>
+            {{--                            </table>--}}
+            {{--                        </div>--}}
+            {{--                    @endif--}}
+            {{--                </div>--}}
+            {{--            </div>--}}
 
         </div>
     </div>
